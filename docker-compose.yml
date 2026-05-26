@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  ai-evaluation-sys:
+    build: .
+    container_name: ai_eval_system
+    restart: always # 宿主机重启后自动拉起
+    ports:
+      - "8000:8000" # 端口映射，左边是宿主机端口，右边是容器内端口
+    volumes:
+      # 持久化挂载：防止容器重启后数据丢失
+      - ./temp_uploads:/app/temp_uploads
+      - ./transcripts_cache:/app/transcripts_cache
+      - ./materials.db:/app/materials.db
+    environment:
+      # 可以在这里设置默认的环境变量，或者让系统读取外部环境
+      - TZ=Asia/Shanghai

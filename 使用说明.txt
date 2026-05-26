@@ -1,0 +1,62 @@
+================================================
+新世界 AI 智能教研评课系统 - 本地部署指南
+
+本系统采用工业级 Docker 容器化技术构建，无论您的系统环境如何，只需简单几步即可 100% 完美运行。
+
+【Windows 系统部署说明】
+
+必备环境：请先前往 Docker 官网下载并安装 Docker Desktop (https://www.docker.com/products/docker-desktop/)。
+
+启动 Docker：安装完成后，请打开 Docker Desktop 软件，确保其在后台正常运行（右下角任务栏可见鲸鱼图标）。
+
+一键启动：在本文件夹中，双击运行【deploy_windows.bat】文件。
+
+访问系统：等待黑框提示成功后，打开浏览器访问 http://localhost:8000 即可使用。
+
+【Ubuntu / Debian (Linux) 系统部署说明】
+（注：Linux 环境无需提前手动安装任何依赖，脚本将全自动处理）
+
+打开终端，进入本系统所在文件夹。
+
+运行一键部署脚本，输入命令：sudo bash deploy_linux.sh
+
+脚本会自动安装 Docker 环境并拉起系统容器。
+
+访问系统：在浏览器中访问 http://您的服务器IP:8000 即可使用。
+
+【常见问题】
+
+问：系统怎么停止？
+
+答：在当前文件夹打开命令行，输入 docker compose down 即可彻底关闭并释放资源。重新启动只需再次运行对应的 .bat 或 .sh 脚本。
+
+问：Windows 部署脚本提示“网络拉取失败”怎么办？
+
+答：这是因为国内网络无法直接连接 Docker 官方服务器。请按照以下步骤配置国内镜像加速：
+
+打开 Docker Desktop 软件界面。
+
+点击右上角的【齿轮图标 (Settings)】。
+
+点击左侧菜单栏的【Docker Engine】。
+
+将右侧代码框中的内容全部删除（可按 Ctrl+A 全选后按 Delete）。
+
+复制下方横线内的完整代码，粘贴到里面：
+
+{
+"builder": {
+"gc": {
+"defaultKeepStorage": "20GB",
+"enabled": true
+}
+},
+"experimental": false,
+"registry-mirrors": [
+"https://docker.m.daocloud.io"
+]
+}
+
+确认右下角的【Apply & restart】按钮变蓝，点击它保存并重启 Docker。
+
+等待 Docker 重启完毕后，重新双击运行 deploy_windows.bat 脚本即可！
