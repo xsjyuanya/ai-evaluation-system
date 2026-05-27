@@ -31,44 +31,7 @@ DeepSeek API Key：格式 sk-xxxxxxxxxxxxxxxx
 
 密钥仅保存在您的浏览器本地（通过请求头 x-deepseek-key 和 x-aliyun-key 传递），后端不落盘
 
-⚠️ 请妥善保管您的 API Key，不要提交到公共代码仓库。
-
-📦 手动部署（非 Docker）
-如果您希望在不使用 Docker 的环境下运行，请参考以下步骤：
-
-1. 安装系统依赖（Ubuntu/Debian）
-bash
-sudo apt update
-sudo apt install -y python3 python3-pip python3-venv ffmpeg
-2. 安装 Go 编译环境（如需拉流引擎）
-bash
-wget https://golang.google.cn/dl/go1.22.2.linux-amd64.tar.gz
-sudo tar -C /usr/local -xzf go1.22.2.linux-amd64.tar.gz
-echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.profile
-source ~/.profile
-3. 克隆代码并安装 Python 依赖
-bash
-git clone https://github.com/xsjyuanya/ai-evaluation-system.git
-cd ai-evaluation-system
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-4. 初始化教材数据库
-bash
-python init_db.py
-5. 启动后端服务
-bash
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-6. 构建前端（可选，使用预置 dist）
-bash
-cd frontend_dist   # 已包含编译后的前端文件
-
-# 若需重新编译，请进入前端源码目录执行 npm run build
-7. 启动拉流引擎（Go）
-bash
-cd ../camera-streaming-platform   # 另一个仓库
-go build go_engine.go
-./go_engine
+⚠️ 请妥善保管您的 API Key，不要随意告诉或者发布到公网上。
 
 📖 使用说明
 AI 评课流程
@@ -97,4 +60,4 @@ AI 评课流程
 若不一致，请检查 DeepSeek API 是否返回了错误或重试
 
 📧 联系方式
-如有问题，请联系项目作者：袁亚 13765005307（贵阳市新世界学校）
+如有问题，请联系学校老师：袁亚 13765005307（贵阳市新世界学校）
